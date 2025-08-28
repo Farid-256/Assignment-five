@@ -38,4 +38,5 @@ why usefull: (1) Don't need to add separate listeners to every child.
 
 
 What is the difference between preventDefault() and stopPropagation() methods?
+
 Ans: preventDefault() use for stop the default action of an element and stopPropagation() use for stop the event bubbling process.
