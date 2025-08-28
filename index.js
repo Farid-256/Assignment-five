@@ -1,20 +1,25 @@
 
-const heartCountEl = document.getElementById("heartCount");
-const coinCountEl = document.getElementById("coinCount");
-const copyCountEl = document.getElementById("copyCount");
-const historyList = document.getElementById("historyList");
-const clearHistoryBtn = document.getElementById("clearHistory");
+
+const heartCounterOne = document.getElementById('heartPlus')
+
+const copyCounterOne = document.getElementById('coinCount')
+
+const coinCounterOne = document.getElementById('copyCount')
+
+const historyList = document.getElementById('historyList')
+
+const clearHistoryBtn = document.getElementById('clearHistory')
 
 
-let heartCount = parseInt(heartCountEl.textContent) || 0;
-let coinCount = parseInt(coinCountEl.textContent) || 0;
-let copyCount = parseInt(copyCountEl.textContent) || 0;
+let heartPlus = parseInt(heartCounterOne.textContent) || 0;
+let coinCount = parseInt(copyCounterOne.textContent) || 0;
+let copyCount = parseInt(coinCounterOne.textContent) || 0;
 
 
 function updateNavbar() {
-    heartCountEl.textContent = heartCount;
-    coinCountEl.textContent = coinCount;
-    copyCountEl.textContent = copyCount + " Copy";
+    heartCounterOne.textContent = heartPlus;
+    copyCounterOne.textContent = coinCount;
+    coinCounterOne.textContent = copyCount + " Copy";
 }
 
 
@@ -46,14 +51,14 @@ for (let i = 1; i <= 9; i++) {
     const copyBtn = document.getElementById("copyBtn" + i);
     const callBtn = document.getElementById("callBtn" + i);
     const numberEl = document.getElementById("number" + i);
-    const serviceNameEl = document.getElementById("number" + i).previousElementSibling.previousElementSibling; // service name খুঁজে নিচ্ছি
+    const serviceNameEl = document.getElementById("number" + i).previousElementSibling.previousElementSibling;
 
 
     if (!heartBtn || !copyBtn || !callBtn || !numberEl) continue;
 
 
     heartBtn.addEventListener("click", () => {
-        heartCount++;
+        heartPlus++;
         updateNavbar();
         const icon = heartBtn.querySelector("i");
         if (icon) {
