@@ -41,9 +41,10 @@ function addHistory(serviceName, number) {
 }
 
 
-clearHistoryBtn.addEventListener("click", () => {
-    historyList.innerHTML = `<p class="text-gray-400">No history yet</p>`;
-});
+
+clearHistoryBtn.addEventListener('click', () =>{
+    historyList.innerHTML = `<p class='text-gray-500'>No history yet`
+})
 
 
 for (let i = 1; i <= 9; i++) {
@@ -70,29 +71,29 @@ for (let i = 1; i <= 9; i++) {
 
 
 
-copyBtn.addEventListener("click", () => {
+    copyBtn.addEventListener("click", () => {
 
-    const num = numberEl.textContent.trim();
+        const num = numberEl.textContent.trim();
 
-    const tempInput = document.createElement("input");
-    tempInput.value = num;
-    document.body.appendChild(tempInput);
-
-
-    tempInput.select();
-    tempInput.setSelectionRange(0, 99999);
+        const tempInput = document.createElement("input");
+        tempInput.value = num;
+        document.body.appendChild(tempInput);
 
 
-    document.execCommand("copy");
+        tempInput.select();
+        tempInput.setSelectionRange(0, 99999);
 
-    document.body.removeChild(tempInput);
+
+        document.execCommand("copy");
+
+        document.body.removeChild(tempInput);
 
 
-    alert(`${num} copied to clipboard`);
+        alert(`${num} copied to clipboard`);
 
-    copyCount++;
-    updateNavbar();
-});
+        copyCount++;
+        updateNavbar();
+    });
 
 
     callBtn.addEventListener("click", () => {
